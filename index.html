@@ -20,6 +20,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');</script>
+<script>
+/* Google Consent Mode: analytics stays off until the visitor accepts (see cookie banner). */
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{
+  ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
+  analytics_storage:'denied', functionality_storage:'granted',
+  personalization_storage:'denied', security_storage:'granted',
+  wait_for_update:500
+});
+</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Atlas Engineering AI",
 "description":"Siti web, e-commerce, chatbot AI, app mobile e desktop, machine learning, OCR, WordPress e PrestaShop per negozi, piccole imprese e aziende a Genova e online.",
@@ -161,7 +172,7 @@ nav.main a.active{color:#ffb3dd}
 
 /* ---------- hero ---------- */
 .hero{background:var(--deep);color:#fff;overflow:hidden;position:relative;
-  padding:158px 0 0}
+  padding:124px 0 0}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:
     radial-gradient(720px 460px at 88% -6%,rgba(230,0,143,.30),transparent 65%),
@@ -174,13 +185,13 @@ nav.main a.active{color:#ffb3dd}
 .avail .dot{width:9px;height:9px;border-radius:50%;background:var(--green-dot);flex:none;
   animation:dotPulse 2.2s ease-out infinite}
 @keyframes dotPulse{0%{box-shadow:0 0 0 0 rgba(46,229,157,.5)}70%{box-shadow:0 0 0 12px rgba(46,229,157,0)}100%{box-shadow:0 0 0 0 rgba(46,229,157,0)}}
-h1{font-size:clamp(2.9rem,6.2vw,5.1rem);font-weight:800;line-height:1.02;margin:26px 0 22px}
+h1{font-size:clamp(2.9rem,6.2vw,5.1rem);font-weight:800;line-height:1.02;margin:20px 0 22px}
 h1 .accent{background:linear-gradient(90deg,#e6008f,#ff5cb8,#3ec6ff,#e6008f);
   background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:gradShift 6s linear infinite}
 @keyframes gradShift{to{background-position:220% 0}}
 .hero .lede{color:var(--text-on-dark);font-size:clamp(1.12rem,2vw,1.32rem);max-width:30em}
-.for-line{margin:20px 0 34px;font-size:1.06rem;color:var(--muted-on-dark)}
+.for-line{margin:16px 0 28px;font-size:1.06rem;color:var(--muted-on-dark)}
 .rotator{display:inline-block;color:#fff;font-weight:700;min-width:8.5em;
   border-bottom:3px solid var(--magenta-bright);padding-bottom:1px}
 .rotator.flip{animation:flipWord .45s var(--ease) both}
@@ -474,6 +485,91 @@ footer{background:#000;color:#fff;padding:72px 0 0}
 #to-top.show{display:flex;animation:fadeSlide .3s ease both}
 #to-top:hover{background:var(--magenta-bright)}
 
+/* ---------- privacy & cookie consent ---------- */
+.legal-links{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.legal-links button{background:none;border:0;color:#d6d8f2;font:inherit;font-weight:600;
+  cursor:pointer;padding:8px 10px;min-height:44px;text-decoration:underline;
+  text-underline-offset:3px}
+.legal-links button:hover{color:#fff}
+.cookie-banner{position:fixed;left:20px;right:20px;z-index:80;max-width:1120px;margin:0 auto;
+  bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:rgba(10,12,40,.97);color:#fff;border:1px solid var(--line-dark);
+  border-radius:22px;padding:18px 64px 18px 26px;box-shadow:0 30px 70px rgba(0,0,0,.55);
+  display:grid;grid-template-columns:1fr auto;column-gap:30px;align-items:center;
+  animation:cookieUp .5s var(--ease) both}
+.cookie-banner h2,.cookie-banner>p{grid-column:1}
+.cookie-banner .cookie-actions{grid-column:2;grid-row:1/span 2;flex-wrap:nowrap}
+.cookie-banner .cookie-prefs,.cookie-banner .cookie-status{grid-column:1/-1}
+.cookie-banner[hidden]{display:none}
+@keyframes cookieUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.cookie-banner h2{font-size:1.2rem;margin:0 44px 6px 0}
+.cookie-banner p{margin:0;color:var(--muted-on-dark);font-size:.93rem;
+  line-height:1.55;max-width:62em}
+.cookie-banner p button{background:none;border:0;color:#fff;font:inherit;font-weight:700;
+  cursor:pointer;padding:2px;text-decoration:underline;text-underline-offset:3px}
+.cookie-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;
+  font-size:1.05rem;line-height:1;cursor:pointer}
+.cookie-close:hover{background:#fff;color:var(--ink)}
+.cookie-actions{display:flex;gap:12px;flex-wrap:wrap}
+.cookie-actions .btn{flex:1 1 150px;min-height:48px;padding:11px 18px;white-space:nowrap}
+.cookie-prefs{margin-top:22px;border-top:1px solid var(--line-dark);padding-top:8px}
+.cookie-prefs[hidden]{display:none}
+.pref-row{display:flex;gap:18px;align-items:center;justify-content:space-between;
+  padding:14px 0;border-bottom:1px solid var(--line-dark)}
+.pref-row:last-of-type{border-bottom:0}
+.pref-row b{display:block}
+.pref-row span{color:var(--muted-on-dark);font-size:.92rem}
+.switch{flex:none;width:58px;height:34px;border-radius:999px;border:1.5px solid #4a4f8f;
+  background:rgba(255,255,255,.06);cursor:pointer;position:relative;padding:0;
+  transition:background .2s,border-color .2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:25px;height:25px;
+  border-radius:50%;background:#fff;transition:left .2s var(--ease)}
+.switch[aria-checked="true"]{background:var(--magenta);border-color:var(--magenta)}
+.switch[aria-checked="true"]::after{left:27px}
+.switch:disabled{opacity:.55;cursor:not-allowed}
+.cookie-status{margin:14px 0 0!important;font-size:.9rem;color:#7df0c2!important}
+.cookie-status:empty{display:none}
+.privacy-dialog{border:0;border-radius:24px;padding:0;max-width:min(820px,calc(100vw - 32px));
+  width:100%;max-height:min(88dvh,920px);background:#fff;color:var(--ink);
+  box-shadow:0 40px 100px rgba(0,0,0,.5)}
+.privacy-dialog::backdrop{background:rgba(6,7,26,.72);backdrop-filter:blur(4px)}
+.privacy-in{padding:40px 44px 44px;overflow-y:auto;max-height:inherit}
+.privacy-in .eyebrow{margin-bottom:10px}
+.privacy-in h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:6px}
+.privacy-updated{color:var(--faint);font-size:.92rem;margin:0 0 28px}
+.privacy-in h3{font-size:1.22rem;margin:30px 0 8px}
+.privacy-in p,.privacy-in li{color:var(--muted)}
+.privacy-in p{margin:0 0 12px}
+.privacy-in ul{margin:0 0 12px;padding-left:22px;display:grid;gap:6px}
+.privacy-in a{color:var(--magenta);font-weight:600}
+.privacy-close{position:sticky;top:0;float:right;width:46px;height:46px;border-radius:50%;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:1.1rem;
+  line-height:1;cursor:pointer;z-index:1}
+.privacy-close:hover{background:var(--ink);color:#fff}
+.cookie-table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:.94rem}
+.cookie-table th,.cookie-table td{text-align:left;padding:11px 12px;vertical-align:top;
+  border-top:1px solid var(--line)}
+.cookie-table th{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--faint);border-top:0}
+.cookie-table td{color:var(--muted)}
+.cookie-table td:first-child{font-family:var(--font-mono);font-weight:600;color:var(--ink);
+  white-space:nowrap}
+.privacy-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;
+  border-top:1px solid var(--line);padding-top:26px}
+.privacy-actions .btn{flex:1 1 200px;min-height:52px;padding:12px 20px}
+@media (max-width:600px){
+  .cookie-banner{left:12px;right:12px;padding:14px 16px;display:block;
+    bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .cookie-banner h2{display:none}
+  .cookie-banner p{font-size:.9rem;margin:0 40px 14px 0}
+  .cookie-actions{gap:8px;flex-wrap:nowrap}
+  .cookie-actions .btn{flex:1 1 0;min-height:48px;padding:9px 6px;font-size:.86rem;
+    line-height:1.25}
+  .privacy-in{padding:30px 22px 34px}
+  .cookie-table th:nth-child(3),.cookie-table td:nth-child(3){display:none}
+}
+
 /* mobile sticky CTA */
 .mobile-cta{display:none}
 
@@ -514,7 +610,7 @@ html.reveal-instant .reveal{transform:none!important;transition:none!important}
   .services,.price-grid,.about,.estimator,.catalogue{grid-template-columns:1fr}
   .estimator{padding:38px 26px;gap:38px}
   .foot-grid{grid-template-columns:1fr 1fr}
-  .hero{padding-top:132px}
+  .hero{padding-top:92px}
   .mobile-cta{display:flex;gap:10px;position:fixed;left:0;right:0;z-index:54;
     bottom:0;padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     background:rgba(6,7,26,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line-dark);
@@ -525,6 +621,9 @@ html.reveal-instant .reveal{transform:none!important;transition:none!important}
   #to-top{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
 @media (max-width:600px){
+  .avail{font-size:.66rem;letter-spacing:.1em;padding:8px 13px}
+  h1{font-size:2.6rem}
+  .hero .lede{font-size:1.05rem}
   .stories,.steps,.principles{grid-template-columns:1fr}
   .story,.story:last-child{min-height:460px}
   .top-in{gap:8px}
@@ -551,7 +650,8 @@ html.reveal-instant .reveal{transform:none!important;transition:none!important}
   .reveal{opacity:1!important;transform:none!important}
 }
 @media print{
-  header.top,#progress,#to-top,.mobile-cta,.marquee,.estimator .est-actions{display:none!important}
+  header.top,#progress,#to-top,.mobile-cta,.marquee,.estimator .est-actions,
+  .cookie-banner,.privacy-dialog{display:none!important}
   body{padding:0;background:#fff}
   .hero,.dark,.contact,footer{background:#fff!important;color:#000}
   .hero .lede,.dark .lede,.step p,.contact .lede{color:#333}
@@ -1168,9 +1268,168 @@ html.reveal-instant .reveal{transform:none!important;transition:none!important}
     <div class="foot-bottom">
       <span>© 2026 Atlas Engineering AI — <span data-it="di Younes Khalloufi, ingegnere informatico · Genova" data-en="by Younes Khalloufi, computer engineer · Genoa">di Younes Khalloufi, ingegnere informatico · Genova</span></span>
       <span data-it="Siti web · E-commerce · App · Chatbot AI · Machine Learning" data-en="Websites · E-commerce · Apps · AI chatbots · Machine Learning">Siti web · E-commerce · App · Chatbot AI · Machine Learning</span>
+      <nav class="legal-links" aria-label="Privacy e cookie / Privacy and cookies">
+        <button type="button" data-open-privacy data-it="Privacy Policy" data-en="Privacy Policy">Privacy Policy</button>
+        <button type="button" data-open-privacy="cookies" data-it="Cookie Policy" data-en="Cookie Policy">Cookie Policy</button>
+        <button type="button" data-open-cookies data-it="Gestisci cookie" data-en="Manage cookies">Gestisci cookie</button>
+      </nav>
     </div>
   </div>
 </footer>
+
+<!-- PRIVACY & COOKIE CONSENT -->
+<div class="cookie-banner" id="cookie-banner" role="region"
+     aria-label="Consenso ai cookie / Cookie consent" hidden>
+  <button type="button" class="cookie-close" id="cookie-close"
+          aria-label="Chiudi senza accettare / Close without accepting">✕</button>
+  <h2 data-it="Rispettiamo la tua privacy" data-en="We respect your privacy">Rispettiamo la tua privacy</h2>
+  <p><span data-it="Cookie tecnici e, solo con il tuo consenso, Google Analytics per le statistiche. Nessun cookie pubblicitario."
+           data-en="Technical cookies and, only with your consent, Google Analytics for statistics. No advertising cookies.">Cookie tecnici e, solo con il tuo consenso, Google Analytics per le statistiche. Nessun cookie pubblicitario.</span>
+     <button type="button" data-open-privacy="cookies" data-it="Leggi la Cookie Policy" data-en="Read the Cookie Policy">Leggi la Cookie Policy</button></p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn-ghost" id="cookie-reject"
+            data-it="Rifiuta tutti" data-en="Reject all">Rifiuta tutti</button>
+    <button type="button" class="btn btn-ghost" id="cookie-customize" aria-expanded="false"
+            aria-controls="cookie-prefs" data-it="Personalizza" data-en="Customise">Personalizza</button>
+    <button type="button" class="btn btn-primary" id="cookie-accept"
+            data-it="Accetta tutti" data-en="Accept all">Accetta tutti</button>
+  </div>
+  <div class="cookie-prefs" id="cookie-prefs" hidden>
+    <div class="pref-row">
+      <div><b data-it="Necessari" data-en="Necessary">Necessari</b>
+        <span data-it="Servono per far funzionare il sito e ricordare questa scelta. Sempre attivi."
+              data-en="Needed for the site to work and to remember this choice. Always on.">Servono per far funzionare il sito e ricordare questa scelta. Sempre attivi.</span></div>
+      <button type="button" class="switch" role="switch" aria-checked="true" disabled
+              aria-label="Cookie necessari, sempre attivi / Necessary cookies, always on"></button>
+    </div>
+    <div class="pref-row">
+      <div><b data-it="Statistici (Google Analytics)" data-en="Statistics (Google Analytics)">Statistici (Google Analytics)</b>
+        <span data-it="Ci dicono, in forma aggregata, quante persone visitano il sito e quali pagine guardano."
+              data-en="They tell us, in aggregate form, how many people visit the site and which pages they view.">Ci dicono, in forma aggregata, quante persone visitano il sito e quali pagine guardano.</span></div>
+      <button type="button" class="switch" role="switch" aria-checked="false" id="pref-analytics"
+              aria-label="Cookie statistici Google Analytics / Google Analytics statistics cookies"></button>
+    </div>
+    <div class="cookie-actions" style="margin-top:18px">
+      <button type="button" class="btn btn-light" id="cookie-save"
+              data-it="Salva le mie scelte" data-en="Save my choices">Salva le mie scelte</button>
+    </div>
+  </div>
+  <p class="cookie-status" id="cookie-status" aria-live="polite"></p>
+</div>
+
+<dialog class="privacy-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+  <div class="privacy-in">
+    <button type="button" class="privacy-close" id="privacy-close"
+            aria-label="Chiudi / Close">✕</button>
+
+    <div data-lang-block="it">
+      <p class="eyebrow">Atlas Engineering AI</p>
+      <h2 id="privacy-title">Privacy Policy</h2>
+      <p class="privacy-updated">Ultimo aggiornamento: 1 gennaio 2027</p>
+
+      <h3>1. Chi tratta i tuoi dati</h3>
+      <p>Il titolare del trattamento è <b>Younes Khalloufi</b> (Atlas Engineering AI), ingegnere informatico a Genova, Italia. Per qualsiasi domanda sulla privacy o per esercitare i tuoi diritti puoi scriverci su <a href="https://wa.me/393505981964" target="_blank" rel="noopener">WhatsApp al +39 350 598 1964</a> oppure tramite le pagine Instagram, Facebook e LinkedIn collegate in fondo a questa pagina.</p>
+
+      <h3>2. Quali dati raccogliamo</h3>
+      <ul>
+        <li><b>Dati che ci invii tu:</b> nome, numero di telefono, nome dell'attività e le informazioni sul progetto che ci scrivi su WhatsApp o sui social quando chiedi un preventivo.</li>
+        <li><b>Calcolatore preventivo:</b> le scelte che fai nel calcolatore restano nel tuo browser; nulla ci viene inviato finché non sei tu a premere il pulsante WhatsApp o a copiare il messaggio.</li>
+        <li><b>Dati di navigazione:</b> il fornitore di hosting registra log tecnici (indirizzo IP, tipo di browser, pagine visitate, data e ora) per sicurezza e funzionamento del sito.</li>
+        <li><b>Statistiche (solo con il tuo consenso):</b> tramite Google Analytics e Google Tag Manager raccogliamo dati aggregati sulle visite, come pagine viste, durata della visita, dispositivo e provenienza approssimativa.</li>
+      </ul>
+
+      <h3>3. Perché li usiamo e con quale base giuridica</h3>
+      <ul>
+        <li>Rispondere alle richieste di preventivo e gestire il rapporto con il cliente — misure precontrattuali e contrattuali (art. 6.1.b GDPR).</li>
+        <li>Sicurezza e funzionamento tecnico del sito — legittimo interesse (art. 6.1.f GDPR).</li>
+        <li>Statistiche di visita con Google Analytics — solo con il tuo consenso (art. 6.1.a GDPR), revocabile in qualsiasi momento.</li>
+      </ul>
+      <p>Non vendiamo i tuoi dati e non li usiamo per pubblicità o profilazione.</p>
+
+      <h3 id="cookies-it">4. Cookie Policy</h3>
+      <p>I cookie sono piccoli file salvati dal browser. Usiamo solo cookie tecnici necessari e, se acconsenti, cookie statistici di Google Analytics. Nessun cookie di marketing.</p>
+      <table class="cookie-table">
+        <thead><tr><th>Cookie</th><th>Finalità</th><th>Durata</th></tr></thead>
+        <tbody>
+          <tr><td>atlas_cookie_consent</td><td>Ricorda se hai accettato o rifiutato i cookie statistici (tecnico, necessario).</td><td>6 mesi</td></tr>
+          <tr><td>_ga</td><td>Google Analytics: distingue i visitatori in forma aggregata. Solo dopo il consenso.</td><td>Fino a 2 anni</td></tr>
+          <tr><td>_ga_*</td><td>Google Analytics: mantiene lo stato della sessione di visita. Solo dopo il consenso.</td><td>Fino a 2 anni</td></tr>
+        </tbody>
+      </table>
+      <p>Puoi cambiare o revocare la scelta in qualsiasi momento con il link <b>“Gestisci cookie”</b> in fondo alla pagina, oppure bloccando i cookie dalle impostazioni del tuo browser. Se rifiuti, il sito funziona allo stesso modo.</p>
+
+      <h3>5. Servizi di terze parti</h3>
+      <p>Alcuni servizi esterni possono ricevere dati tecnici (come l'indirizzo IP) quando carichi la pagina o segui un link: Google (Analytics, Tag Manager e i caratteri Google Fonts), Meta (WhatsApp, Instagram, Facebook) e LinkedIn, se scegli di contattarci lì. Questi fornitori trattano i dati secondo le proprie informative; alcuni possono trasferire dati fuori dall'Unione Europea con le garanzie previste dal GDPR (clausole contrattuali standard e EU–US Data Privacy Framework).</p>
+
+      <h3>6. Per quanto tempo conserviamo i dati</h3>
+      <p>I messaggi e i dati dei preventivi sono conservati per il tempo necessario a rispondere e, se diventiamo tuoi fornitori, per la durata del rapporto e gli obblighi di legge. I dati statistici di Google Analytics sono conservati secondo le impostazioni di Google. I log tecnici di hosting sono conservati per un periodo limitato a fini di sicurezza.</p>
+
+      <h3>7. I tuoi diritti</h3>
+      <p>Hai diritto di accedere ai tuoi dati, correggerli, cancellarli, limitarne o opporti al trattamento, chiederne la portabilità e revocare il consenso in qualsiasi momento, senza che ciò pregiudichi i trattamenti già effettuati. Per esercitarli contattaci ai recapiti del punto 1. Hai inoltre diritto di presentare reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+
+      <h3>8. Modifiche a questa informativa</h3>
+      <p>Possiamo aggiornare questa informativa quando cambiano i servizi usati sul sito. La versione aggiornata sarà sempre disponibile da questa pagina, con la data di ultimo aggiornamento in alto.</p>
+    </div>
+
+    <div data-lang-block="en" hidden>
+      <p class="eyebrow">Atlas Engineering AI</p>
+      <h2>Privacy Policy</h2>
+      <p class="privacy-updated">Last updated: 1 January 2027</p>
+
+      <h3>1. Who processes your data</h3>
+      <p>The data controller is <b>Younes Khalloufi</b> (Atlas Engineering AI), computer engineer in Genoa, Italy. For any privacy question, or to exercise your rights, message us on <a href="https://wa.me/393505981964" target="_blank" rel="noopener">WhatsApp at +39 350 598 1964</a> or through the Instagram, Facebook and LinkedIn pages linked at the bottom of this page.</p>
+
+      <h3>2. What data we collect</h3>
+      <ul>
+        <li><b>Data you send us:</b> your name, phone number, business name and the project details you write to us on WhatsApp or social media when asking for a quote.</li>
+        <li><b>Quote estimator:</b> the choices you make in the estimator stay in your browser; nothing is sent to us until you tap the WhatsApp button or copy the message yourself.</li>
+        <li><b>Browsing data:</b> the hosting provider records technical logs (IP address, browser type, pages visited, date and time) for site security and operation.</li>
+        <li><b>Statistics (only with your consent):</b> through Google Analytics and Google Tag Manager we collect aggregate visit data, such as pages viewed, visit duration, device and approximate origin.</li>
+      </ul>
+
+      <h3>3. Why we use it and on what legal basis</h3>
+      <ul>
+        <li>Replying to quote requests and managing the client relationship — pre-contractual and contractual steps (Art. 6.1.b GDPR).</li>
+        <li>Site security and technical operation — legitimate interest (Art. 6.1.f GDPR).</li>
+        <li>Visit statistics with Google Analytics — only with your consent (Art. 6.1.a GDPR), which you can withdraw at any time.</li>
+      </ul>
+      <p>We do not sell your data and we do not use it for advertising or profiling.</p>
+
+      <h3 id="cookies-en">4. Cookie Policy</h3>
+      <p>Cookies are small files saved by your browser. We use only necessary technical cookies and, if you consent, Google Analytics statistics cookies. No marketing cookies.</p>
+      <table class="cookie-table">
+        <thead><tr><th>Cookie</th><th>Purpose</th><th>Duration</th></tr></thead>
+        <tbody>
+          <tr><td>atlas_cookie_consent</td><td>Remembers whether you accepted or rejected statistics cookies (technical, necessary).</td><td>6 months</td></tr>
+          <tr><td>_ga</td><td>Google Analytics: distinguishes visitors in aggregate form. Only after consent.</td><td>Up to 2 years</td></tr>
+          <tr><td>_ga_*</td><td>Google Analytics: keeps the visit session state. Only after consent.</td><td>Up to 2 years</td></tr>
+        </tbody>
+      </table>
+      <p>You can change or withdraw your choice at any time with the <b>“Manage cookies”</b> link at the bottom of the page, or by blocking cookies in your browser settings. If you reject, the site works just the same.</p>
+
+      <h3>5. Third-party services</h3>
+      <p>Some external services may receive technical data (such as your IP address) when you load the page or follow a link: Google (Analytics, Tag Manager and Google Fonts), Meta (WhatsApp, Instagram, Facebook) and LinkedIn, if you choose to contact us there. These providers process data under their own privacy notices; some may transfer data outside the European Union with GDPR safeguards (standard contractual clauses and the EU–US Data Privacy Framework).</p>
+
+      <h3>6. How long we keep data</h3>
+      <p>Messages and quote details are kept for as long as needed to reply and, if we become your supplier, for the duration of the relationship and legal obligations. Google Analytics statistics are kept according to Google's settings. Hosting technical logs are kept for a limited period for security purposes.</p>
+
+      <h3>7. Your rights</h3>
+      <p>You have the right to access your data, correct it, erase it, restrict or object to its processing, request portability and withdraw consent at any time, without affecting processing already carried out. To exercise these rights, contact us using the details in point 1. You also have the right to complain to the <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Italian Data Protection Authority (Garante)</a>.</p>
+
+      <h3>8. Changes to this notice</h3>
+      <p>We may update this notice when the services used on the site change. The updated version will always be available from this page, with the last-updated date at the top.</p>
+    </div>
+
+    <div class="privacy-actions">
+      <button type="button" class="btn btn-outline" data-consent-action="reject"
+              data-it="Rifiuta i cookie statistici" data-en="Reject statistics cookies">Rifiuta i cookie statistici</button>
+      <button type="button" class="btn btn-outline" data-open-cookies
+              data-it="Gestisci cookie" data-en="Manage cookies">Gestisci cookie</button>
+      <button type="button" class="btn btn-primary" data-consent-action="accept"
+              data-it="Accetta i cookie statistici" data-en="Accept statistics cookies">Accetta i cookie statistici</button>
+    </div>
+  </div>
+</dialog>
 
 <div class="mobile-cta">
   <a class="btn btn-primary" href="#preventivo"><span data-it="Preventivo gratuito" data-en="Free quote">Preventivo gratuito</span></a>
@@ -1378,6 +1637,10 @@ html.reveal-instant .reveal{transform:none!important;transition:none!important}
     $('#lang-it').setAttribute('aria-pressed', String(next === 'it'));
     $('#lang-en').setAttribute('aria-pressed', String(next === 'en'));
     copiedEl.textContent = '';
+    $$('[data-lang-block]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-lang-block') !== next;
+    });
+    updateConsentStatus();
     updateSizeOptions();
     renderEstimate(false);
     showWord();
@@ -1531,6 +1794,144 @@ html.reveal-instant .reveal{transform:none!important;transition:none!important}
       if (d.open) faqs.forEach(function (o) { if (o !== d) o.open = false; });
     });
   });
+
+  /* ---------- 4. privacy & cookie consent ----------
+     Analytics stays denied (Consent Mode default in <head>) until the
+     visitor accepts. The choice is remembered for 6 months in the
+     first-party technical cookie named in the Cookie Policy, and can
+     be changed any time from the footer "Manage cookies" link. */
+  var consent = { decided: false, analytics: false };
+  var banner = $('#cookie-banner'), prefs = $('#cookie-prefs'),
+      customizeBtn = $('#cookie-customize'), analyticsSwitch = $('#pref-analytics'),
+      statusEl = $('#cookie-status'), dialog = $('#privacy-dialog');
+  var CONSENT_STR = {
+    it: {
+      accepted: '✓ Scelta salvata: cookie statistici attivi.',
+      rejected: '✓ Scelta salvata: solo cookie necessari, niente statistiche.',
+      currentOn: 'Scelta attuale: cookie statistici attivi.',
+      currentOff: 'Scelta attuale: solo cookie necessari.'
+    },
+    en: {
+      accepted: '✓ Choice saved: statistics cookies on.',
+      rejected: '✓ Choice saved: necessary cookies only, no statistics.',
+      currentOn: 'Current choice: statistics cookies on.',
+      currentOff: 'Current choice: necessary cookies only.'
+    }
+  };
+  function updateConsentStatus() {
+    if (!statusEl) return;
+    statusEl.textContent = !consent.decided ? '' :
+      (consent.analytics ? CONSENT_STR[lang].currentOn : CONSENT_STR[lang].currentOff);
+  }
+  var CONSENT_COOKIE = 'atlas_cookie_consent';
+  function saveConsentCookie(analytics) {
+    try {
+      var expires = new Date(Date.now() + 182 * 24 * 60 * 60 * 1000).toUTCString();
+      document.cookie = CONSENT_COOKIE + '=' +
+        encodeURIComponent('v1.analytics=' + (analytics ? '1' : '0') +
+                           '.ts=' + Date.now()) +
+        '; expires=' + expires + '; path=/; SameSite=Lax' +
+        (window.location.protocol === 'https:' ? '; Secure' : '');
+    } catch (e) { /* cookies blocked: choice still applies to this visit */ }
+  }
+  function readConsentCookie() {
+    try {
+      var match = document.cookie.match(
+        new RegExp('(?:^|; )' + CONSENT_COOKIE + '=([^;]*)'));
+      if (!match) return null;
+      var value = decodeURIComponent(match[1]);
+      var analytics = value.match(/analytics=([01])/);
+      var ts = value.match(/\.ts=(\d+)/);
+      if (!analytics || !ts) return null;
+      if (Date.now() - parseInt(ts[1], 10) > 182 * 24 * 60 * 60 * 1000) return null;
+      return analytics[1] === '1';
+    } catch (e) { return null; }
+  }
+  function applyConsent(analytics, persist) {
+    consent.decided = true;
+    consent.analytics = analytics;
+    if (persist !== false) saveConsentCookie(analytics);
+    analyticsSwitch.setAttribute('aria-checked', String(analytics));
+    if (window.gtag) {
+      window.gtag('consent', 'update', {
+        analytics_storage: analytics ? 'granted' : 'denied',
+        ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+      });
+    }
+    document.dispatchEvent(new CustomEvent('atlas:consent',
+      { detail: { analytics: analytics } }));
+    statusEl.textContent = analytics ?
+      CONSENT_STR[lang].accepted : CONSENT_STR[lang].rejected;
+  }
+  function showBanner(expandPrefs) {
+    banner.hidden = false;
+    prefs.hidden = !expandPrefs;
+    customizeBtn.setAttribute('aria-expanded', String(!!expandPrefs));
+    if (consent.decided) updateConsentStatus();
+  }
+  function hideBanner() { banner.hidden = true; }
+  $('#cookie-accept').addEventListener('click', function () {
+    applyConsent(true); hideBanner();
+  });
+  $('#cookie-reject').addEventListener('click', function () {
+    applyConsent(false); hideBanner();
+  });
+  $('#cookie-close').addEventListener('click', function () {
+    /* closing without choosing = no consent for statistics */
+    if (!consent.decided) applyConsent(false);
+    hideBanner();
+  });
+  customizeBtn.addEventListener('click', function () {
+    var open = prefs.hidden;
+    prefs.hidden = !open;
+    customizeBtn.setAttribute('aria-expanded', String(open));
+  });
+  analyticsSwitch.addEventListener('click', function () {
+    var on = analyticsSwitch.getAttribute('aria-checked') !== 'true';
+    analyticsSwitch.setAttribute('aria-checked', String(on));
+  });
+  $('#cookie-save').addEventListener('click', function () {
+    applyConsent(analyticsSwitch.getAttribute('aria-checked') === 'true');
+    hideBanner();
+  });
+  $$('[data-open-cookies]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (dialog.open) dialog.close();
+      showBanner(true);
+      analyticsSwitch.focus();
+    });
+  });
+  function openPrivacy(section) {
+    if (typeof dialog.showModal === 'function') {
+      if (!dialog.open) dialog.showModal();
+    } else dialog.setAttribute('open', '');
+    var scroller = $('.privacy-in', dialog);
+    if (scroller) scroller.scrollTop = 0;
+    if (section === 'cookies') {
+      var target = document.getElementById('cookies-' + lang);
+      if (target) target.scrollIntoView();
+    }
+    $('#privacy-close').focus();
+  }
+  $$('[data-open-privacy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openPrivacy(btn.getAttribute('data-open-privacy'));
+    });
+  });
+  $$('[data-consent-action]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyConsent(btn.getAttribute('data-consent-action') === 'accept');
+      if (dialog.open) dialog.close();
+      showBanner(false); /* visible confirmation of the saved choice */
+    });
+  });
+  $('#privacy-close').addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (e) {
+    if (e.target === dialog) dialog.close(); /* click on backdrop */
+  });
+  var savedConsent = readConsentCookie();
+  if (savedConsent === null) showBanner(false);
+  else applyConsent(savedConsent, false); /* remembered choice: no banner */
 
   /* initial paint */
   syncPills();
