@@ -4,9 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Atlas Engineering AI — siti web, e-commerce e chatbot AI per negozi e piccole imprese in Italia. Da €499." />
+<meta name="description" content="Atlas Engineering AI — siti web, e-commerce e chatbot AI per negozi e piccole imprese a Genova. Di Younes Khalloufi, ingegnere informatico. Da €499." />
 <link rel="icon" href="data:," />
-<title>Atlas Engineering AI — Siti Web, E-commerce e Intelligenza Artificiale</title>
+<title>Atlas Engineering AI — Siti Web, E-commerce e Intelligenza Artificiale</title><meta name="description" content="Atlas Engineering AI: siti web, e-commerce e chatbot AI per aziende in Italia."><link rel="canonical" href="https://atlasengineeringai.github.io/"><meta name="robots" content="index,follow"><meta property="og:title" content="Atlas Engineering AI"><meta property="og:url" content="https://atlasengineeringai.github.io/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Atlas Engineering AI","url":"https://atlasengineeringai.github.io/","email":"atlas.engineering.ai.italia@gmail.com","areaServed":"IT","sameAs":["https://www.instagram.com/atlas.engineering.ai/","https://www.facebook.com/profile.php?id=61598051711144","https://www.linkedin.com/company/atlas-engineering-ai-italia/"]}</script>
+<script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -285,19 +286,153 @@
     .foot-grid{grid-template-columns:1fr}
     .cta-row .btn{width:100%;justify-content:center}
   }
+
+  /* ===== clarity + animation pass ===== */
+  :root{--muted:#3e4059}
+  body{font-weight:400}
+  :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+  .sub{line-height:1.65}
+  .story p,.sol p,.step p,.plan .pdesc,.price-note,details p{font-weight:400}
+  .foot-grid a{color:#d6d8f2}
+  .hero::before{background:linear-gradient(90deg,rgba(6,7,26,.95) 0%,rgba(6,7,26,.8) 42%,rgba(6,7,26,.18) 74%,rgba(6,7,26,.3) 100%),
+               linear-gradient(0deg,rgba(6,7,26,.92) 0%,transparent 38%)}
+  .hero{background-position:right calc(50% + var(--hy,0px))}
+  @media (max-width:860px){ .hero{background-position:72% calc(50% + var(--hy,0px))} }
+
+  /* scroll progress + back to top */
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--magenta-bright),var(--cyan))}
+  #to-top{position:fixed;right:20px;z-index:55;width:52px;height:52px;border-radius:50%;
+    bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--magenta);color:#fff;align-items:center;justify-content:center;
+    text-decoration:none;font-size:1.35rem;line-height:1;display:none;
+    box-shadow:0 12px 28px rgba(196,0,122,.45)}
+  #to-top.show{display:flex;animation:toTopIn .3s ease both}
+  @keyframes toTopIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  #to-top:hover{background:var(--magenta-bright)}
+
+  /* header: shrink + active section */
+  .top-in{transition:padding .3s}
+  header.top.scrolled .top-in{padding-top:10px;padding-bottom:10px}
+  nav.main a.active{color:#ffb3dd}
+  nav.main a.active::after{transform:scaleX(1)}
+
+  /* hero entrance */
+  .hero-in>*{animation:heroUp .9s cubic-bezier(.22,.61,.36,1) both}
+  .hero-in>*:nth-child(2){animation-delay:.12s}
+  .hero-in>*:nth-child(3){animation-delay:.26s}
+  .hero-in>*:nth-child(4){animation-delay:.4s}
+  .hero-in>*:nth-child(5){animation-delay:.54s}
+  .hero-foot{animation:heroUp .9s cubic-bezier(.22,.61,.36,1) .7s both}
+  @keyframes heroUp{from{opacity:0;transform:translateY(38px)}to{opacity:1;transform:none}}
+  h1 .ai{background:linear-gradient(90deg,#e6008f,#ff5cb8,#3ec6ff,#e6008f);background-size:220% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:aiShift 5s linear infinite}
+  @keyframes aiShift{to{background-position:220% 0}}
+  .avail .dot{animation:dotPulse 2s ease-out infinite}
+  @keyframes dotPulse{0%{box-shadow:0 0 0 0 rgba(46,229,157,.5)}70%{box-shadow:0 0 0 12px rgba(46,229,157,0)}100%{box-shadow:0 0 0 0 rgba(46,229,157,0)}}
+  .hero .lede{font-weight:400;margin-bottom:14px}
+  .for-line{margin:0 0 36px;font-size:1.12rem;color:#d9dbf5;font-weight:400}
+  .rotator{display:inline-block;color:#fff;font-weight:600;border-bottom:3px solid var(--magenta-bright);padding-bottom:1px}
+  .rotator.flip{animation:flipWord .45s ease both}
+  @keyframes flipWord{from{opacity:.25;transform:translateY(12px) rotateX(70deg)}to{opacity:1;transform:none}}
+  .magenta-rule{background:linear-gradient(90deg,var(--magenta-bright),var(--violet),var(--cyan),var(--magenta-bright));
+    background-size:220% 100%;animation:aiShift 7s linear infinite}
+
+  /* buttons: shine sweep + press */
+  .btn{position:relative;overflow:hidden}
+  .btn::after{content:"";position:absolute;top:0;bottom:0;left:-65%;width:45%;pointer-events:none;
+    background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);
+    transform:skewX(-20deg);transition:left .55s ease}
+  .btn:hover::after{left:125%}
+  .btn:active{transform:scale(.98)}
+
+  /* services marquee */
+  .marquee{background:linear-gradient(90deg,var(--magenta),var(--violet));color:#fff;overflow:hidden;padding:14px 0}
+  .marquee-track{display:flex;width:max-content;animation:marquee 26s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-set{display:flex;align-items:center;flex:none}
+  .marquee-set span{font-weight:600;letter-spacing:.07em;text-transform:uppercase;font-size:.95rem;padding:0 22px;white-space:nowrap}
+  .marquee-set i{color:#ffd3ec;font-style:normal}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* quick services strip */
+  .quick-sec{background:#fff;padding:56px 0}
+  .quick-head{margin:0 0 26px;font-size:1.05rem;font-weight:600;letter-spacing:.02em;color:var(--ink)}
+  .quick-head span:first-child{color:var(--magenta)}
+  .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .quick-card{border:1.5px solid var(--line);background:#fff;padding:28px;display:block;
+    text-decoration:none;color:var(--ink);transition:transform .25s,box-shadow .25s,border-color .25s}
+  .quick-card:hover{transform:translateY(-6px);border-color:var(--magenta);box-shadow:0 18px 40px rgba(16,16,60,.15)}
+  .quick-card .qnum{color:var(--magenta);font-weight:700;letter-spacing:.18em;font-size:.82rem}
+  .quick-card h3{margin:8px 0 6px;font-size:1.42rem;font-weight:600;letter-spacing:-.02em}
+  .quick-card p{margin:0 0 18px;color:var(--muted);font-size:.98rem}
+  .quick-card .qprice{font-weight:700;font-size:1.18rem;display:flex;justify-content:space-between;align-items:center}
+  .quick-card .qprice small{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-right:6px}
+  .quick-card .arr{color:var(--magenta);transition:transform .25s}
+  .quick-card:hover .arr{transform:translateX(5px)}
+  @media (max-width:860px){ .quick{grid-template-columns:1fr} }
+
+  /* scroll reveal (only when JS + motion allowed) */
+  html.anim .reveal{transform:translateY(36px);
+    transition:transform .65s cubic-bezier(.22,.61,.36,1);
+    transition-delay:calc(var(--i,0)*70ms)}
+  html.anim .reveal[data-rv="left"]{transform:translateX(-28px)}
+  html.anim .reveal[data-rv="right"]{transform:translateX(28px)}
+  html.anim .reveal[data-rv="zoom"]{transform:translateY(18px) scale(.965)}
+  html.anim .reveal.in{transform:none}
+  @media print{ .reveal{opacity:1!important;transform:none!important} }
+
+  /* card hovers */
+  .sol,.plan{transition:transform .3s,box-shadow .3s}
+  .sol:hover,.plan:hover{transform:translateY(-8px);box-shadow:0 26px 54px rgba(16,16,60,.24)}
+  .story{transition:transform .3s}
+  .story:hover{transform:translateY(-6px)}
+  .story .tag{transition:transform .35s}
+  .story:hover .tag{transform:translateY(-4px)}
+  .chip{transition:background .2s,color .2s,transform .2s}
+  .chip:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+
+  /* ambient motion in decorative shapes */
+  .band::before{animation:drift 14s ease-in-out infinite alternate}
+  .band::after{animation:drift2 11s ease-in-out infinite alternate}
+  @keyframes drift{to{transform:translate(-44px,54px) rotate(8deg)}}
+  @keyframes drift2{to{transform:translate(50px,-40px) scale(1.12)}}
+  .estimator::before{animation:glowPulse 6s ease-in-out infinite alternate}
+  @keyframes glowPulse{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.09)}}
+  .ghost{transform:translateX(-50%) translateY(var(--gy,0px));will-change:transform}
+
+  /* process line grows in */
+  .step{position:relative}
+  .step::before{content:"";position:absolute;top:-3px;left:0;width:100%;height:3px;
+    background:linear-gradient(90deg,var(--magenta-bright),var(--cyan));
+    transform:scaleX(0);transform-origin:left;transition:transform 1s ease calc(var(--i,0)*150ms)}
+  .step.in::before{transform:scaleX(1)}
+
+  /* estimator feedback */
+  .pill{transition:background .2s,border-color .2s,transform .15s}
+  .pill:active{transform:scale(.95)}
+  .pill[aria-pressed="true"]::before{content:"✓ "}
+  .est-total.pop{animation:pop .45s cubic-bezier(.22,1.4,.36,1)}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.09);color:var(--magenta)}100%{transform:scale(1)}}
+  .copied.show{animation:faqIn .4s ease both}
+
+  /* faq */
+  summary::after{transition:transform .3s}
+  details[open] summary::after{content:"+";transform:rotate(45deg)}
+  details[open] p{animation:faqIn .45s ease both}
+  @keyframes faqIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+  /* labelled contact buttons */
+  .contact-label{font-weight:600;margin:0 0 16px;color:#fff;font-size:1.05rem}
+  .social.labelled{width:auto;border-radius:999px;padding:0 22px;gap:10px;font-weight:600;font-size:.98rem}
+  .social.labelled svg{width:22px;height:22px}
+  @media (max-width:560px){ .social.labelled{padding:0 16px} .for-line{font-size:1.02rem} }
+  [data-count]{font-size:inherit!important;color:inherit!important;font-weight:inherit!important}
+  html.reveal-instant .reveal{opacity:1!important;transform:none!important;transition:none!important}
 </style>
-<link rel="canonical" href="https://atlasengineeringai.github.io/" />
-<meta name="robots" content="index, follow" />
-<meta property="og:type" content="website" />
-<meta property="og:title" content="Atlas Engineering AI — Siti Web, E-commerce e Intelligenza Artificiale" />
-<meta property="og:description" content="Siti web, e-commerce e chatbot AI per negozi e piccole imprese in Italia." />
-<meta property="og:url" content="https://atlasengineeringai.github.io/" />
-<meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="Atlas Engineering AI" />
-<meta name="twitter:description" content="Siti web, e-commerce e chatbot AI in Italia." />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Atlas Engineering AI","url":"https://atlasengineeringai.github.io/","email":"atlas.engineering.ai.italia@gmail.com","areaServed":"IT","knowsAbout":["Siti web","E-commerce","Intelligenza artificiale","Chatbot AI","WordPress","PrestaShop"],"sameAs":["https://www.instagram.com/atlas.engineering.ai/","https://www.facebook.com/profile.php?id=61598051711144","https://www.linkedin.com/company/atlas-engineering-ai-italia/"]}</script>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
 
 <header class="top" id="topbar">
   <div class="top-in">
@@ -306,8 +441,8 @@
       <span><span class="word">atlas</span><small>ENGINEERING AI</small></span>
     </a>
     <nav class="main" id="mainnav" aria-label="Main">
-      <a href="#servizi" data-it="Soluzioni" data-en="Solutions">Soluzioni</a>
-      <a href="#lavori" data-it="Storie" data-en="Stories">Storie</a>
+      <a href="#servizi" data-it="Servizi" data-en="Services">Servizi</a>
+      <a href="#lavori" data-it="Lavori" data-en="Work">Lavori</a>
       <a href="#prezzi" data-it="Prezzi" data-en="Prices">Prezzi</a>
       <a href="#chi-sono" data-it="Chi siamo" data-en="About us">Chi siamo</a>
       <a href="#contatti" data-it="Contatti" data-en="Contact">Contatti</a>
@@ -327,16 +462,17 @@
     <div class="hero-in">
       <span class="avail"><span class="dot"></span><span data-it="Disponibile per nuovi progetti · Genova e online" data-en="Available for new projects · Genoa and online">Disponibile per nuovi progetti · Genova e online</span></span>
       <h1>Atlas <span class="ai">AI</span></h1>
-      <p class="lede" data-it="Siti web, e-commerce e intelligenza artificiale costruiti sulla tua impresa."
-         data-en="Websites, e-commerce and artificial intelligence built around your business.">Siti web, e-commerce e intelligenza artificiale costruiti sulla tua impresa.</p>
+      <p class="lede" data-it="Siti web, negozi online e chatbot AI per piccole imprese a Genova. Prezzi chiari, da €499."
+         data-en="Websites, online shops and AI chatbots for small businesses in Genoa. Clear prices, from €499.">Siti web, negozi online e chatbot AI per piccole imprese a Genova. Prezzi chiari, da €499.</p>
+      <p class="for-line"><span data-it="Perfetto per" data-en="Perfect for">Perfetto per</span> <span class="rotator" id="rotator">negozi</span></p>
       <div class="cta-row">
-        <a class="btn white" href="#servizi"><span data-it="Scopri di più" data-en="Discover more">Scopri di più</span><span class="arr">→</span></a>
+        <a class="btn white" href="#servizi"><span data-it="Vedi servizi e prezzi" data-en="See services &amp; prices">Vedi servizi e prezzi</span><span class="arr">→</span></a>
         <a class="btn magenta" href="#preventivo"><span data-it="Calcola il preventivo" data-en="Estimate your project">Calcola il preventivo</span><span class="arr">→</span></a>
       </div>
     </div>
     <div class="hero-foot">
       <div class="hero-facts">
-        <div class="fact"><b>€499</b><span data-it="sito vetrina, da" data-en="starter website, from">sito vetrina, da</span></div>
+        <div class="fact"><b>€<span data-count="499">499</span></b><span data-it="sito vetrina, da" data-en="starter website, from">sito vetrina, da</span></div>
         <div class="fact"><b>Genova</b><span data-it="di persona o online" data-en="in person or online">di persona o online</span></div>
         <div class="fact"><b>IT · EN · FR</b><span data-it="parliamo la tua lingua" data-en="we speak your language">parliamo la tua lingua</span></div>
       </div>
@@ -344,14 +480,56 @@
   </div>
   <div class="magenta-rule" aria-hidden="true"></div>
 
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-set">
+        <span data-it="Siti web" data-en="Websites">Siti web</span><i>✦</i><span>E-commerce</span><i>✦</i><span>Chatbot AI</span><i>✦</i><span>SEO</span><i>✦</i><span>WordPress</span><i>✦</i><span>PrestaShop</span><i>✦</i><span data-it="Restyling" data-en="Redesign">Restyling</span><i>✦</i><span data-it="Manutenzione" data-en="Care &amp; updates">Manutenzione</span><i>✦</i>
+      </div>
+      <div class="marquee-set">
+        <span data-it="Siti web" data-en="Websites">Siti web</span><i>✦</i><span>E-commerce</span><i>✦</i><span>Chatbot AI</span><i>✦</i><span>SEO</span><i>✦</i><span>WordPress</span><i>✦</i><span>PrestaShop</span><i>✦</i><span data-it="Restyling" data-en="Redesign">Restyling</span><i>✦</i><span data-it="Manutenzione" data-en="Care &amp; updates">Manutenzione</span><i>✦</i>
+      </div>
+    </div>
+  </div>
+
+  <section class="quick-sec" aria-label="Servizi principali / Main services">
+    <div class="wrap">
+      <p class="quick-head"><span data-it="In breve:" data-en="In short:">In breve:</span>
+        <span data-it="tre servizi, prezzi chiari. Tocca una scheda per calcolare il tuo preventivo."
+              data-en="three services, clear prices. Tap a card to estimate your project.">tre servizi, prezzi chiari. Tocca una scheda per calcolare il tuo preventivo.</span></p>
+      <div class="quick">
+        <a class="quick-card" href="#preventivo" data-plan="site">
+          <span class="qnum">01</span>
+          <h3 data-it="Sito web vetrina" data-en="Business website">Sito web vetrina</h3>
+          <p data-it="Per farti trovare su Google: chi sei, cosa vendi, dove sei, come contattarti."
+             data-en="So customers find you on Google: who you are, what you sell, where you are, how to reach you.">Per farti trovare su Google: chi sei, cosa vendi, dove sei, come contattarti.</p>
+          <span class="qprice"><span><small data-it="da" data-en="from">da</small>€<span data-count="499">499</span></span><span class="arr">→</span></span>
+        </a>
+        <a class="quick-card" href="#preventivo" data-plan="shop">
+          <span class="qnum">02</span>
+          <h3>E-commerce</h3>
+          <p data-it="Il tuo negozio online, aperto 24 ore su 24: prodotti, pagamenti sicuri, ordini."
+             data-en="Your online shop, open 24/7: products, secure payments, orders.">Il tuo negozio online, aperto 24 ore su 24: prodotti, pagamenti sicuri, ordini.</p>
+          <span class="qprice"><span><small data-it="da" data-en="from">da</small>€<span data-count="999">999</span></span><span class="arr">→</span></span>
+        </a>
+        <a class="quick-card" href="#preventivo" data-plan="chatbot">
+          <span class="qnum">03</span>
+          <h3>Chatbot AI</h3>
+          <p data-it="Risponde ai clienti anche di notte: orari, prezzi, disponibilità, prenotazioni."
+             data-en="Answers customers even at night: hours, prices, availability, bookings.">Risponde ai clienti anche di notte: orari, prezzi, disponibilità, prenotazioni.</p>
+          <span class="qprice"><span><small data-it="da" data-en="from">da</small>€<span data-count="399">399</span></span><span class="arr">→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- STORIES / WORK -->
   <section class="dark-sec" id="lavori">
-    <div class="ghost" aria-hidden="true" data-it="Storie" data-en="Stories">Storie</div>
+    <div class="ghost" aria-hidden="true" data-it="Lavori" data-en="Work">Lavori</div>
     <div class="wrap sec-pad">
       <div class="head">
         <h2 data-it="Progetti reali, risultati reali" data-en="Real projects, real results">Progetti reali, risultati reali</h2>
-        <p class="sub" data-it="Le nostre storie di successo, dove l'innovazione tecnologica è per ogni impresa — anche la più piccola."
-           data-en="Our success stories, where technological innovation is for every business — even the smallest.">Le nostre storie di successo, dove l'innovazione tecnologica è per ogni impresa — anche la più piccola.</p>
+        <p class="sub" data-it="Tre esempi di cosa abbiamo già costruito: un e-commerce da zero, un sito aziendale e progetti di intelligenza artificiale."
+           data-en="Three examples of what we have already built: an e-commerce site from scratch, a company website and artificial-intelligence projects.">Tre esempi di cosa abbiamo già costruito: un e-commerce da zero, un sito aziendale e progetti di intelligenza artificiale.</p>
       </div>
       <div class="stories">
         <article class="story">
@@ -396,9 +574,9 @@
   <section id="servizi" style="background:var(--paper)">
     <div class="band">
       <div class="wrap">
-        <h2 data-it="Le nostre soluzioni" data-en="Our solutions">Le nostre soluzioni</h2>
-        <p class="sub" data-it="Atlas Engineering AI è lo studio di Younes Khalloufi, ingegnere informatico a Genova: piattaforme, siti e assistenti AI per la trasformazione digitale di negozi e piccole imprese."
-           data-en="Atlas Engineering AI is the studio of Younes Khalloufi, a computer engineer in Genoa: platforms, websites and AI assistants for the digital transformation of shops and small businesses.">Atlas Engineering AI è lo studio di Younes Khalloufi, ingegnere informatico a Genova: piattaforme, siti e assistenti AI per la trasformazione digitale di negozi e piccole imprese.</p>
+        <h2 data-it="I nostri servizi" data-en="Our services">I nostri servizi</h2>
+        <p class="sub" data-it="Atlas Engineering AI è lo studio di Younes Khalloufi, ingegnere informatico a Genova. Quattro servizi chiari per negozi e piccole imprese: scegli quello che ti serve."
+           data-en="Atlas Engineering AI is the studio of Younes Khalloufi, a computer engineer in Genoa. Four clear services for shops and small businesses: pick the one you need.">Atlas Engineering AI è lo studio di Younes Khalloufi, ingegnere informatico a Genova. Quattro servizi chiari per negozi e piccole imprese: scegli quello che ti serve.</p>
       </div>
     </div>
     <div class="wrap">
@@ -413,8 +591,8 @@
             <li data-it="Mappa, orari e pulsante WhatsApp" data-en="Map, opening hours and WhatsApp button">Mappa, orari e pulsante WhatsApp</li>
             <li data-it="Base SEO per Google" data-en="Basic SEO for Google">Base SEO per Google</li>
           </ul>
-          <div class="price"><small data-it="da" data-en="from">da</small>€499</div>
-          <a class="discover" href="#preventivo" data-plan="site"><span data-it="Scopri di più" data-en="Discover more">Scopri di più</span><span class="arr">→</span></a>
+          <div class="price"><small data-it="da" data-en="from">da</small>€<span data-count="499">499</span></div>
+          <a class="discover" href="#preventivo" data-plan="site"><span data-it="Calcola il prezzo" data-en="Calculate the price">Calcola il prezzo</span><span class="arr">→</span></a>
         </article>
         <article class="sol light">
           <span class="num">02</span>
@@ -426,8 +604,8 @@
             <li>WordPress / WooCommerce · PrestaShop</li>
             <li data-it="Ti insegno a gestire ordini e prodotti" data-en="I teach you to manage orders and products">Ti insegno a gestire ordini e prodotti</li>
           </ul>
-          <div class="price"><small data-it="da" data-en="from">da</small>€999</div>
-          <a class="discover" href="#preventivo" data-plan="shop"><span data-it="Scopri di più" data-en="Discover more">Scopri di più</span><span class="arr">→</span></a>
+          <div class="price"><small data-it="da" data-en="from">da</small>€<span data-count="999">999</span></div>
+          <a class="discover" href="#preventivo" data-plan="shop"><span data-it="Calcola il prezzo" data-en="Calculate the price">Calcola il prezzo</span><span class="arr">→</span></a>
         </article>
         <article class="sol dark">
           <span class="num">03</span>
@@ -439,8 +617,8 @@
             <li data-it="Impara dai tuoi prodotti e servizi" data-en="Learns from your products and services">Impara dai tuoi prodotti e servizi</li>
             <li data-it="Passa a te le richieste importanti" data-en="Passes important requests to you">Passa a te le richieste importanti</li>
           </ul>
-          <div class="price"><small data-it="da" data-en="from">da</small>€399</div>
-          <a class="discover" href="#preventivo" data-plan="chatbot"><span data-it="Scopri di più" data-en="Discover more">Scopri di più</span><span class="arr">→</span></a>
+          <div class="price"><small data-it="da" data-en="from">da</small>€<span data-count="399">399</span></div>
+          <a class="discover" href="#preventivo" data-plan="chatbot"><span data-it="Calcola il prezzo" data-en="Calculate the price">Calcola il prezzo</span><span class="arr">→</span></a>
         </article>
         <article class="sol light">
           <span class="num">04</span>
@@ -452,8 +630,8 @@
             <li data-it="Aggiornamenti e backup" data-en="Updates and backups">Aggiornamenti e backup</li>
             <li data-it="Piccole modifiche incluse" data-en="Small changes included">Piccole modifiche incluse</li>
           </ul>
-          <div class="price"><small data-it="da" data-en="from">da</small>€49<small style="text-transform:none;letter-spacing:0;margin:0" data-it="/mese" data-en="/month">/mese</small></div>
-          <a class="discover" href="#preventivo" data-plan="restyle"><span data-it="Scopri di più" data-en="Discover more">Scopri di più</span><span class="arr">→</span></a>
+          <div class="price"><small data-it="da" data-en="from">da</small>€<span data-count="49">49</span><small style="text-transform:none;letter-spacing:0;margin:0" data-it="/mese" data-en="/month">/mese</small></div>
+          <a class="discover" href="#preventivo" data-plan="restyle"><span data-it="Calcola il prezzo" data-en="Calculate the price">Calcola il prezzo</span><span class="arr">→</span></a>
         </article>
       </div>
     </div>
@@ -473,7 +651,7 @@
           <div class="pname" data-it="Vetrina" data-en="Starter">Vetrina</div>
           <p class="pdesc" data-it="Per negozi e professionisti che vogliono essere trovati online."
              data-en="For shops and professionals who want to be found online.">Per negozi e professionisti che vogliono essere trovati online.</p>
-          <div class="amount">€499 <small data-it="da" data-en="from">da</small></div>
+          <div class="amount">€<span data-count="499">499</span> <small data-it="da" data-en="from">da</small></div>
           <ul>
             <li data-it="Fino a 5 pagine" data-en="Up to 5 pages">Fino a 5 pagine</li>
             <li data-it="Design responsive (telefono + computer)" data-en="Responsive design (phone + computer)">Design responsive (telefono + computer)</li>
@@ -489,7 +667,7 @@
           <div class="pname" data-it="Negozio online" data-en="Online shop">Negozio online</div>
           <p class="pdesc" data-it="Per vendere i tuoi prodotti online, 24 ore su 24."
              data-en="To sell your products online, 24 hours a day.">Per vendere i tuoi prodotti online, 24 ore su 24.</p>
-          <div class="amount">€999 <small data-it="da" data-en="from">da</small></div>
+          <div class="amount">€<span data-count="999">999</span> <small data-it="da" data-en="from">da</small></div>
           <ul>
             <li data-it="Tutto il pacchetto Vetrina" data-en="Everything in Starter">Tutto il pacchetto Vetrina</li>
             <li data-it="Catalogo prodotti e carrello" data-en="Product catalogue and cart">Catalogo prodotti e carrello</li>
@@ -504,7 +682,7 @@
           <div class="pname">Chatbot AI</div>
           <p class="pdesc" data-it="Da aggiungere al tuo sito, nuovo o esistente."
              data-en="Add it to your website, new or existing.">Da aggiungere al tuo sito, nuovo o esistente.</p>
-          <div class="amount">€399 <small data-it="da" data-en="from">da</small></div>
+          <div class="amount">€<span data-count="399">399</span> <small data-it="da" data-en="from">da</small></div>
           <ul>
             <li data-it="Risponde 24/7 in italiano e inglese" data-en="Answers 24/7 in Italian and English">Risponde 24/7 in italiano e inglese</li>
             <li data-it="Addestrato sui tuoi servizi e prezzi" data-en="Trained on your services and prices">Addestrato sui tuoi servizi e prezzi</li>
@@ -555,8 +733,8 @@
           <p id="est-summary"></p>
           <button type="button" class="btn magenta" id="copy-msg"><span data-it="Copia il messaggio per Atlas" data-en="Copy the message for Atlas">Copia il messaggio per Atlas</span><span class="arr">→</span></button>
           <div class="copied" id="copied" role="status" aria-live="polite"></div>
-          <p style="margin:0" data-it="Poi incollalo su LinkedIn o Instagram: ti rispondiamo con il preventivo esatto, gratis."
-             data-en="Then paste it on LinkedIn or Instagram: we'll reply with the exact quote, free.">Poi incollalo su LinkedIn o Instagram: ti rispondiamo con il preventivo esatto, gratis.</p>
+          <p style="margin:0" data-it="Poi incollalo su WhatsApp, Instagram o LinkedIn: ti rispondiamo con il preventivo esatto, gratis."
+             data-en="Then paste it on WhatsApp, Instagram or LinkedIn: we'll reply with the exact quote, free.">Poi incollalo su WhatsApp, Instagram o LinkedIn: ti rispondiamo con il preventivo esatto, gratis.</p>
         </div>
       </div>
     </div>
@@ -670,18 +848,19 @@
       <h2 data-it="Pronto a costruire il futuro della tua impresa?" data-en="Ready to build your business's future?">Pronto a costruire il futuro della tua impresa?</h2>
       <p class="sub" data-it="Scrivici due righe: cosa vendi e cosa vorresti online. Ti rispondiamo con un'idea e un preventivo gratuito."
          data-en="Send us two lines: what you sell and what you'd like online. We'll reply with an idea and a free quote.">Scrivici due righe: cosa vendi e cosa vorresti online. Ti rispondiamo con un'idea e un preventivo gratuito.</p>
+      <p class="contact-label" data-it="Tocca un pulsante per scriverci subito:" data-en="Tap a button to message us now:">Tocca un pulsante per scriverci subito:</p>
       <div class="socials">
-        <a class="social" href="https://www.facebook.com/profile.php?id=61598051711144" target="_blank" rel="noopener" aria-label="Atlas Engineering AI su Facebook" title="Facebook">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5H16V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V11H7.5v3h2.3v7h3.7z"/></svg>
+        <a class="social labelled" href="https://www.facebook.com/profile.php?id=61598051711144" target="_blank" rel="noopener" aria-label="Atlas Engineering AI su Facebook" title="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5H16V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V11H7.5v3h2.3v7h3.7z"/></svg><span>Facebook</span>
         </a>
-        <a class="social" href="https://www.instagram.com/atlas.engineering.ai/" target="_blank" rel="noopener" aria-label="Atlas Engineering AI su Instagram" title="Instagram">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor" stroke="none"/></svg>
+        <a class="social labelled" href="https://www.instagram.com/atlas.engineering.ai/" target="_blank" rel="noopener" aria-label="Atlas Engineering AI su Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor" stroke="none"/></svg><span>Instagram</span>
         </a>
-        <a class="social" href="https://www.linkedin.com/company/atlas-engineering-ai-italia/" target="_blank" rel="noopener" aria-label="Atlas Engineering AI su LinkedIn" title="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.09h4.56V23H.22zM8.34 8.09h4.37v2.04h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 7v8.24h-4.55v-7.3c0-1.74-.03-3.99-2.43-3.99-2.44 0-2.81 1.9-2.81 3.86V23H8.34z"/></svg>
+        <a class="social labelled" href="https://www.linkedin.com/company/atlas-engineering-ai-italia/" target="_blank" rel="noopener" aria-label="Atlas Engineering AI su LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.09h4.56V23H.22zM8.34 8.09h4.37v2.04h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 7v8.24h-4.55v-7.3c0-1.74-.03-3.99-2.43-3.99-2.44 0-2.81 1.9-2.81 3.86V23H8.34z"/></svg><span>LinkedIn</span>
         </a>
-        <a class="social" href="https://wa.me/393505981964" target="_blank" rel="noopener" aria-label="Atlas Engineering AI su WhatsApp" title="WhatsApp">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9.2 7.9c.2-.5.5-.5.8-.5h.6c.3 0 .5.1.6.4l.8 1.9c.1.3 0 .5-.2.7l-.6.7c.7 1.4 1.9 2.6 3.3 3.3l.7-.6c.2-.2.5-.3.7-.2l1.9.8c.3.1.4.3.4.6v.6c0 .3-.1.6-.5.8-4.9 1.3-9.9-3.7-8.5-8.5z" fill="currentColor" stroke="none"/></svg>
+        <a class="social labelled" href="https://wa.me/393505981964" target="_blank" rel="noopener" aria-label="Atlas Engineering AI su WhatsApp" title="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9.2 7.9c.2-.5.5-.5.8-.5h.6c.3 0 .5.1.6.4l.8 1.9c.1.3 0 .5-.2.7l-.6.7c.7 1.4 1.9 2.6 3.3 3.3l.7-.6c.2-.2.5-.3.7-.2l1.9.8c.3.1.4.3.4.6v.6c0 .3-.1.6-.5.8-4.9 1.3-9.9-3.7-8.5-8.5z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span>
         </a>
       </div>
       <p class="handle" data-it="Atlas Engineering AI · Genova, Italia" data-en="Atlas Engineering AI · Genoa, Italy">Atlas Engineering AI · Genova, Italia</p>
@@ -701,13 +880,13 @@
         </div>
         <div>
           <h4 data-it="Esplora" data-en="Explore">Esplora</h4>
-          <a href="#servizi" data-it="Soluzioni" data-en="Solutions">Soluzioni</a>
-          <a href="#lavori" data-it="Storie" data-en="Stories">Storie</a>
+          <a href="#servizi" data-it="Servizi" data-en="Services">Servizi</a>
+          <a href="#lavori" data-it="Lavori" data-en="Work">Lavori</a>
           <a href="#prezzi" data-it="Prezzi" data-en="Prices">Prezzi</a>
           <a href="#chi-sono" data-it="Chi siamo" data-en="About us">Chi siamo</a>
         </div>
         <div>
-          <h4 data-it="Soluzioni" data-en="Solutions">Soluzioni</h4>
+          <h4 data-it="Servizi" data-en="Services">Servizi</h4>
           <a href="#preventivo" data-plan="site" data-it="Sito web vetrina" data-en="Business website">Sito web vetrina</a>
           <a href="#preventivo" data-plan="shop">E-commerce</a>
           <a href="#preventivo" data-plan="chatbot">Chatbot AI</a>
@@ -738,6 +917,7 @@
       </div>
     </div>
   </footer>
+  <a id="to-top" href="#top" aria-label="Torna su / Back to top">↑</a>
 </main>
 
 <script>
@@ -756,7 +936,7 @@
           'Stima vista sul sito: da €' + total + '\n' +
           'La mia attività: [scrivi qui cosa vendi e dove sei]';
       },
-      copied: '✓ Messaggio copiato! Incollalo su LinkedIn o Instagram.',
+      copied: '✓ Messaggio copiato! Incollalo su WhatsApp, Instagram o LinkedIn.',
       copyFail: 'Copia non riuscita: seleziona e copia la stima qui sopra.'
     },
     en: {
@@ -771,7 +951,7 @@
           'Estimate from your website: from €' + total + '\n' +
           'My business: [write here what you sell and where you are]';
       },
-      copied: '✓ Message copied! Paste it on LinkedIn or Instagram.',
+      copied: '✓ Message copied! Paste it on WhatsApp, Instagram or LinkedIn.',
       copyFail: 'Copy failed: select and copy the estimate above.'
     }
   };
@@ -893,6 +1073,185 @@
   });
 
   updateEstimate();
+})();
+</script>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* scroll progress, back-to-top, parallax */
+  var progress = document.getElementById('progress');
+  var toTop = document.getElementById('to-top');
+  var hero = document.querySelector('.hero');
+  var ghosts = Array.prototype.slice.call(document.querySelectorAll('.ghost'));
+  var ticking = false;
+  function onScrollFx(){
+    var y = window.scrollY;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+    toTop.classList.toggle('show', y > 700);
+    if (!reduced) {
+      if (hero && y < window.innerHeight * 1.2) {
+        hero.style.setProperty('--hy', Math.min(y * 0.18, 130) + 'px');
+      }
+      ghosts.forEach(function(g){
+        var r = g.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight) {
+          var off = (r.top + r.height / 2 - window.innerHeight / 2) * -0.07;
+          g.style.setProperty('--gy', Math.max(-70, Math.min(70, off)) + 'px');
+        }
+      });
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if (!ticking) { ticking = true; window.requestAnimationFrame(onScrollFx); }
+  }, {passive:true});
+  onScrollFx();
+
+  /* scroll reveal with stagger */
+  var groups = [
+    ['.quick-head', 'left'], ['.quick > *', 'up'], ['.head', 'left'],
+    ['.stories > *', 'up'], ['.band .wrap > *', 'up'], ['.solutions > *', 'up'],
+    ['.price-grid > *', 'up'], ['.estimator', 'zoom'], ['.steps > *', 'up'],
+    ['.about > *', 'side'], ['.faq details', 'left'], ['.contact .wrap > *', 'left']
+  ];
+  var revealEls = [];
+  groups.forEach(function(pair){
+    document.querySelectorAll(pair[0]).forEach(function(el, i){
+      el.classList.add('reveal');
+      el.style.setProperty('--i', i % 4);
+      el.setAttribute('data-rv', pair[1] === 'side' ? (i % 2 ? 'right' : 'left') : pair[1]);
+      revealEls.push(el);
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+          var delay = 750 + (parseInt(e.target.style.getPropertyValue('--i'), 10) || 0) * 70;
+          setTimeout(function(){ e.target.classList.remove('reveal'); }, delay);
+        }
+      });
+    }, {threshold: 0.05, rootMargin: '0px 0px 12% 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+  function revealFailsafe(){
+    if (window.innerHeight > 2400) {
+      document.documentElement.classList.add('reveal-instant');
+      revealEls.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    revealEls.forEach(function(el){
+      if (!el.classList.contains('in') &&
+          el.getBoundingClientRect().top < window.innerHeight * 0.94) {
+        el.classList.add('in');
+      }
+    });
+  }
+  window.addEventListener('scroll', revealFailsafe, {passive:true});
+  window.addEventListener('resize', revealFailsafe);
+  revealFailsafe();
+
+  /* count-up prices */
+  function countUp(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if (reduced || !target) { el.textContent = target; return; }
+    var start = null, dur = 850;
+    function frame(t){
+      if (!start) start = t;
+      var p = Math.min((t - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if (p < 1) window.requestAnimationFrame(frame);
+      else el.textContent = target;
+    }
+    window.requestAnimationFrame(frame);
+  }
+  if ('IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); }
+      });
+    }, {threshold: 0.5});
+    document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
+  }
+
+  /* rotating audience word in the hero */
+  var rotator = document.getElementById('rotator');
+  var words = {
+    it: ['negozi', 'ristoranti', 'artigiani', 'studi professionali', 'piccole imprese'],
+    en: ['shops', 'restaurants', 'artisans', 'professional studios', 'small businesses']
+  };
+  var wi = 0;
+  function showWord(){
+    var lang = document.documentElement.lang === 'en' ? 'en' : 'it';
+    rotator.textContent = words[lang][wi % words[lang].length];
+    rotator.classList.remove('flip');
+    void rotator.offsetWidth;
+    rotator.classList.add('flip');
+  }
+  if (rotator && !reduced) {
+    setInterval(function(){ wi++; showWord(); }, 2400);
+    ['lang-it', 'lang-en'].forEach(function(id){
+      document.getElementById(id).addEventListener('click', function(){
+        setTimeout(showWord, 0);
+      });
+    });
+  }
+
+  /* highlight the current section in the nav */
+  var navLinks = {};
+  document.querySelectorAll('nav.main a').forEach(function(a){
+    navLinks[a.getAttribute('href').slice(1)] = a;
+  });
+  if ('IntersectionObserver' in window) {
+    var sio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting && navLinks[e.target.id]) {
+          Object.keys(navLinks).forEach(function(k){ navLinks[k].classList.remove('active'); });
+          navLinks[e.target.id].classList.add('active');
+        }
+      });
+    }, {rootMargin: '-38% 0px -55% 0px'});
+    ['servizi', 'lavori', 'prezzi', 'chi-sono', 'contatti'].forEach(function(id){
+      var sec = document.getElementById(id);
+      if (sec) sio.observe(sec);
+    });
+  }
+
+  /* estimator total pop + copied message fade */
+  var total = document.getElementById('est-total');
+  if (total && 'MutationObserver' in window) {
+    new MutationObserver(function(){
+      total.classList.remove('pop');
+      void total.offsetWidth;
+      total.classList.add('pop');
+    }).observe(total, {childList: true, characterData: true, subtree: true});
+  }
+  var copied = document.getElementById('copied');
+  if (copied && 'MutationObserver' in window) {
+    new MutationObserver(function(){
+      if (copied.textContent) {
+        copied.classList.remove('show');
+        void copied.offsetWidth;
+        copied.classList.add('show');
+      }
+    }).observe(copied, {childList: true, characterData: true, subtree: true});
+  }
+
+  /* FAQ: one open at a time */
+  var faqs = document.querySelectorAll('.faq details');
+  faqs.forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (d.open) faqs.forEach(function(o){ if (o !== d) o.open = false; });
+    });
+  });
 })();
 </script>
 </body>
